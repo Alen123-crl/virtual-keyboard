@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>virtual keyboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="./script.js"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-purple-900">
+
+
+     <div class="bg-purple-700 shadow-2xl rounded-xl p-6 w-[600px] mx-auto">
+        <!-- display -->
+  <div class="flex justify-center">
+  <textarea id="data" rows="2" class="block w-full max-w-xl p-4 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 m-4 border-gray-300" placeholder="Type here..."></textarea>
+</div>
+
+  <div class="grid grid-cols-10 gap-2 max-w-xl">
+    <!-- Number row -->
+<button onclick="displaynumber(1)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">1</button>
+<button onclick="displaynumber(2)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">2</button>
+<button onclick="displaynumber(3)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">3</button>
+<button onclick="displaynumber(4)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">4</button>
+<button onclick="displaynumber(5)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">5</button>
+<button onclick="displaynumber(6)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">6</button>
+<button onclick="displaynumber(7)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">7</button>
+<button onclick="displaynumber(8)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">8</button>
+<button onclick="displaynumber(9)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">9</button>
+<button onclick="displaynumber(0)" class="bg-purple-900 p-4 rounded transition transform active:scale-90">0</button>
+
+<!-- Caps Lock -->
+<button onclick="CapsLock()" class="bg-gray-400 p-2 rounded transition transform active:scale-90">CAPS</button>
+
+<!-- Row 1 letters: Q → P -->
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('Q')">Q</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('W')">W</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('E')">E</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('R')">R</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('T')">T</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('Y')">Y</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('U')">U</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('I')">I</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('O')">O</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('P')">P</button>
+
+<!-- Row 2 letters: A → L -->
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('A')">A</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('S')">S</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('D')">D</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('F')">F</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('G')">G</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('H')">H</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('J')">J</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('K')">K</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('L')">L</button>
+<button class="key bg-yellow-500 text-white p-2 rounded col-span-1 transition transform active:scale-90" onclick="enter('Enter')">Enter</button>
+
+<!-- Row 3 letters: Z → M -->
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('Z')">Z</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('X')">X</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('C')">C</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('V')">V</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('B')">B</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('N')">N</button>
+<button class="key bg-purple-600 text-white p-2 rounded transition transform active:scale-90" onclick="addChar('M')">M</button>
+<button class="bg-gray-400 p-2 rounded transition transform active:scale-90" onclick="addChar('   ')"> TAB </button>
+ <button class="bg-gray-400 p-2 rounded transition transform active:scale-90" onclick="cleardata()">DEL</button>
+
+<!-- Space -->
+<button class="key bg-gray-400 text-black p-2 rounded col-span-4 col-start-4 transition transform active:scale-90" onclick="addChar(' ')">Space</button>
+
+
+  </div>
+
+</div>
+     </div>
+    
+</body>
+</html>
